@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+  user-crud-app:
+    build: ./user-crud-app
+    ports: ["8080:8080"]
+  test-runner:
+    build: ./test-runner
+    ports: ["8081:8081"]
+    depends_on:
+      - user-crud-app

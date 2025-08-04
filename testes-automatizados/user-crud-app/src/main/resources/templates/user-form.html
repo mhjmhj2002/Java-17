@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulário de Usuário</title>
+</head>
+<body>
+
+<form th:action="@{/users}" th:object="${user}" method="post">
+    <h1 th:text="${#fields.hasErrors()} ? 'Corrija os erros abaixo' : (user.id == null ? 'Criar Usuário' : 'Editar Usuário')">Formulário</h1>
+
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+        <label for="name">Nome:</label>
+        <input type="text" id="name" th:field="*{name}" required />
+        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red"></div>
+    </div>
+
+    <br/>
+
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" th:field="*{email}" required />
+        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:red"></div>
+    </div>
+
+    <br/>
+
+    <button type="submit">Salvar</button>
+</form>
+
+<br/>
+<a href="/users">Voltar</a>
+
+</body>
+</html>
